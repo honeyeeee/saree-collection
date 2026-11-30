@@ -15,7 +15,7 @@ export default function CraftsmanshipStory() {
           <MotionReveal className="md:col-span-6 lg:col-span-6" y={28}>
             <div className="aspect-[4/5] w-full overflow-hidden">
               <ImagePlaceholder
-                src="/images/craftsmanship-loom.jpg"
+                src="https://ik.imagekit.io/mhcpgbe5a/tantara/craftsmanship-loom.jpg?tr=f-auto,q-auto"
                 alt="Master weaver crafting a silk brocade saree on a traditional handloom"
                 label="CRAFTSMANSHIP · 4:5"
                 tone="rust"

@@ -13,7 +13,7 @@ export default function EditorialCampaign() {
         <MotionReveal y={28}>
           <div className="relative aspect-[4/5] w-full overflow-hidden sm:aspect-[16/9] lg:aspect-[16/7]">
             <ImagePlaceholder
-              src="/images/campaign-heritage.jpg"
+              src="https://ik.imagekit.io/mhcpgbe5a/tantara/campaign-heritage.jpg?tr=f-auto,q-auto"
               alt="The Heritage Edit campaign by TANTARA"
               label="CAMPAIGN · 16:7"
               tone="dark"

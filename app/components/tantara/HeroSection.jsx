@@ -21,7 +21,7 @@ export default function HeroSection() {
         aria-hidden="true"
       >
         <Image
-          src="/images/hero-tantara.jpg"
+          src="https://ik.imagekit.io/mhcpgbe5a/tantara/hero-tantara.jpg?tr=f-auto,q-auto"
           alt="TANTARA — Heritage rust silk saree campaign"
           fill
           priority

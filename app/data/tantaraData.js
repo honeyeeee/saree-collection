@@ -4,7 +4,7 @@ export const COLLECTIONS = [
     title: "Banarasi",
     subtitle: "Katan & Kadwa Zari",
     tone: "rust",
-    image: "/images/collection-banarasi.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/collection-banarasi.jpg?tr=f-auto,q-auto",
     placeholderLabel: "01 / BANARASI",
   },
   {
@@ -12,7 +12,7 @@ export const COLLECTIONS = [
     title: "Handloom Silk",
     subtitle: "Raw Mulberry & Tussar",
     tone: "taupe",
-    image: "/images/collection-silk.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/collection-silk.jpg?tr=f-auto,q-auto",
     placeholderLabel: "02 / HANDLOOM SILK",
   },
   {
@@ -20,7 +20,7 @@ export const COLLECTIONS = [
     title: "Organza",
     subtitle: "Sheer Hand-Woven",
     tone: "ivory",
-    image: "/images/collection-organza.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/collection-organza.jpg?tr=f-auto,q-auto",
     placeholderLabel: "03 / ORGANZA",
   },
   {
@@ -28,7 +28,7 @@ export const COLLECTIONS = [
     title: "Bridal",
     subtitle: "Heirloom Trousseau",
     tone: "wine",
-    image: "/images/collection-bridal.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/collection-bridal.jpg?tr=f-auto,q-auto",
     placeholderLabel: "04 / BRIDAL",
   },
 ];
@@ -45,7 +45,7 @@ export const FEATURED_PRODUCTS = [
     description:
       "Woven in pure mulberry silk with a restrained antique pallu, designed for effortless drape from morning ceremonies to evening gatherings.",
     tone: "taupe",
-    image: "/images/product-aarna-silk.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/product-aarna-silk.jpg?tr=f-auto,q-auto",
     placeholderLabel: "AARNA SILK · 3:4",
   },
   {
@@ -59,7 +59,7 @@ export const FEATURED_PRODUCTS = [
     description:
       "Intricate kadwa floral motifs woven over 180 hours on traditional pit looms, finished with a soft selvedge.",
     tone: "rust",
-    image: "/images/product-noor-banarasi.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/product-noor-banarasi.jpg?tr=f-auto,q-auto",
     placeholderLabel: "NOOR BANARASI · 3:4",
   },
   {
@@ -73,7 +73,7 @@ export const FEATURED_PRODUCTS = [
     description:
       "Featherlight translucent organza accented with delicate tonal borders that catch natural daylight.",
     tone: "ivory",
-    image: "/images/product-mehr-organza.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/product-mehr-organza.jpg?tr=f-auto,q-auto",
     placeholderLabel: "MEHR ORGANZA · 3:4",
   },
   {
@@ -87,7 +87,7 @@ export const FEATURED_PRODUCTS = [
     description:
       "A deep wine and muted rust heirloom weave created for bridal trousseaus and generational keepsakes.",
     tone: "wine",
-    image: "/images/product-vanya-bridal.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/product-vanya-bridal.jpg?tr=f-auto,q-auto",
     placeholderLabel: "VANYA BRIDAL · 3:4",
   },
 ];
@@ -98,7 +98,7 @@ export const OCCASIONS = [
     title: "Festive",
     caption: "Luminous silks & hand-woven zari",
     tone: "rust",
-    image: "/images/occasion-festive.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/occasion-festive.jpg?tr=f-auto,q-auto",
     placeholderLabel: "FESTIVE EDIT · 4:5",
   },
   {
@@ -106,7 +106,7 @@ export const OCCASIONS = [
     title: "Wedding",
     caption: "Heirloom drapes for sacred moments",
     tone: "wine",
-    image: "/images/occasion-wedding.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/occasion-wedding.jpg?tr=f-auto,q-auto",
     placeholderLabel: "WEDDING EDIT · 4:5",
   },
   {
@@ -114,7 +114,7 @@ export const OCCASIONS = [
     title: "Everyday Elegance",
     caption: "Breathable handlooms in quiet tones",
     tone: "taupe",
-    image: "/images/occasion-everyday.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/occasion-everyday.jpg?tr=f-auto,q-auto",
     placeholderLabel: "EVERYDAY EDIT · 4:5",
   },
 ];
@@ -127,7 +127,7 @@ export const JOURNAL_STORIES = [
     excerpt: "Pairing raw silk pleats with minimalist silver and architectural silhouettes.",
     tone: "rust",
     aspect: "aspect-[3/4]",
-    image: "/images/journal-drape.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/journal-drape.jpg?tr=f-auto,q-auto",
     placeholderLabel: "STYLING · 3:4",
   },
   {
@@ -137,7 +137,7 @@ export const JOURNAL_STORIES = [
     excerpt: "A closer look at how natural mulberry yarn catches warm afternoon light.",
     tone: "taupe",
     aspect: "aspect-[4/5]",
-    image: "/images/journal-fabric.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/journal-fabric.jpg?tr=f-auto,q-auto",
     placeholderLabel: "TEXTILE MACRO · 4:5",
   },
   {
@@ -147,7 +147,7 @@ export const JOURNAL_STORIES = [
     excerpt: "Inside the Varanasi workshops preserving hand-tied kadwa brocade.",
     tone: "wine",
     aspect: "aspect-[4/5]",
-    image: "/images/journal-loom.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/journal-loom.jpg?tr=f-auto,q-auto",
     placeholderLabel: "ATELIER · 4:5",
   },
   {
@@ -157,7 +157,7 @@ export const JOURNAL_STORIES = [
     excerpt: "Why understated tonal palettes endure beyond seasonal trends.",
     tone: "ivory",
     aspect: "aspect-[3/4]",
-    image: "/images/journal-ivory.jpg",
+    image: "https://ik.imagekit.io/mhcpgbe5a/tantara/journal-ivory.jpg?tr=f-auto,q-auto",
     placeholderLabel: "EDITORIAL · 3:4",
   },
 ];
