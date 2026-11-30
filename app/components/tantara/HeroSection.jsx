@@ -1,0 +1,122 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "motion/react";
+
+const EASE = [0.22, 1, 0.36, 1];
+const HEADLINE_LINES = ["Elegance, woven", "through time."];
+
+export default function HeroSection() {
+  return (
+    <section
+      id="top"
+      className="relative flex min-h-[700px] w-full items-center overflow-hidden bg-[#E2D7CA] text-[#4A3029] lg:h-[100svh]"
+    >
+      {/* Separate Background Image Container */}
+      <motion.div
+        initial={{ scale: 1.05 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1.4, ease: EASE }}
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      >
+        <Image
+          src="/images/hero-tantara.jpg"
+          alt="TANTARA — Heritage rust silk saree campaign"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[74%_20%] md:object-[70%_20%] lg:object-center"
+        />
+
+        {/* Subtle warm editorial veil on left for crisp text legibility without hiding the architecture */}
+        <div
+          className="absolute inset-0 hidden lg:block"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(234, 226, 215, 0.88) 0%, rgba(234, 226, 215, 0.68) 36%, rgba(234, 226, 215, 0.14) 58%, rgba(234, 226, 215, 0) 76%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 lg:hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(234, 226, 215, 0.55) 0%, rgba(234, 226, 215, 0.62) 55%, rgba(234, 226, 215, 0.82) 100%)",
+          }}
+        />
+      </motion.div>
+
+      {/* Foreground Editorial Content Container */}
+      <div className="relative z-10 w-full px-[20px] pt-24 pb-20 md:px-[5vw] lg:px-[7vw] lg:py-0">
+        <div className="max-w-[550px]">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
+            className="tantara-eyebrow text-[#806E60]"
+          >
+            THE ART OF INDIAN WEAVING
+          </motion.p>
+
+          <h1 className="mt-5 font-display text-[clamp(2.625rem,1.4rem+4.8vw,5.25rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#4A3029]">
+            {HEADLINE_LINES.map((line, index) => (
+              <span
+                key={line}
+                className="block overflow-hidden pb-[0.12em] -mb-[0.12em]"
+              >
+                <motion.span
+                  initial={{ opacity: 0, y: "100%" }}
+                  animate={{ opacity: 1, y: "0%" }}
+                  transition={{
+                    duration: 0.85,
+                    delay: 0.28 + index * 0.14,
+                    ease: EASE,
+                  }}
+                  className="block"
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.58, ease: EASE }}
+            className="mt-[22px] max-w-[410px] font-sans text-[14px] font-normal leading-[1.8] text-[#806E60] md:text-[15px]"
+          >
+            Discover sarees shaped by heritage, artistry and the beauty of
+            Indian craftsmanship.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
+            className="mt-[30px]"
+          >
+            <a
+              href="#collections"
+              className="inline-block border border-[#4A3029]/45 bg-transparent px-[28px] py-[17px] font-sans text-[12px] font-medium tracking-[1.8px] text-[#4A3029] uppercase transition-colors duration-400 hover:border-[#4A3029] hover:bg-[#4A3029] hover:text-[#EAE2D7]"
+            >
+              EXPLORE COLLECTION
+            </a>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom-left Editorial Index */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
+        className="absolute bottom-7 left-[20px] z-10 md:left-[5vw] lg:bottom-9 lg:left-[7vw]"
+      >
+        <span className="font-sans text-[10px] font-medium tracking-[2px] text-[#806E60] uppercase">
+          01 / THE HERITAGE EDIT
+        </span>
+      </motion.div>
+    </section>
+  );
+}

@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #EAE2D7;
+  --bg-beige: #E2D7CA;
+  --text-brown: #4A3029;
+  --text-muted: #806E60;
+  --accent-rust: #A65E43;
+  --accent-wine: #762F35;
+  --dark-bg: #4A3029;
+  --dark-text: #EAE2D7;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-beige: var(--bg-beige);
+  --color-brown: var(--text-brown);
+  --color-muted: var(--text-muted);
+  --color-rust: var(--accent-rust);
+  --color-wine: var(--accent-wine);
+  --font-display: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-brown);
+  overflow-x: clip;
+}
+
+/* Editorial container & section rhythm */
+.tantara-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .tantara-container {
+    padding-inline: 5vw;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 1024px) {
+  .tantara-container {
+    padding-inline: 6vw;
+  }
+}
+
+.tantara-eyebrow {
+  font-family: var(--font-sans);
+  font-size: clamp(0.625rem, 0.6rem + 0.1vw, 0.6875rem);
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Subtle link underline animation */
+.tantara-link-line {
+  position: relative;
+  display: inline-block;
+}
+
+.tantara-link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tantara-link-line:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Hide scrollbars for horizontal mobile scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
