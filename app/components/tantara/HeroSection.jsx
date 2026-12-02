@@ -38,10 +38,17 @@ export default function HeroSection() {
           }}
         />
         <div
-          className="absolute inset-0 lg:hidden"
+          className="absolute inset-0 hidden md:block lg:hidden"
           style={{
             background:
-              "linear-gradient(180deg, rgba(234, 226, 215, 0.55) 0%, rgba(234, 226, 215, 0.62) 55%, rgba(234, 226, 215, 0.82) 100%)",
+              "linear-gradient(90deg, rgba(234, 226, 215, 0.72) 0%, rgba(234, 226, 215, 0.38) 44%, rgba(234, 226, 215, 0) 76%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 md:hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(234, 226, 215, 0.26) 0%, rgba(234, 226, 215, 0.14) 50%, rgba(234, 226, 215, 0.38) 100%)",
           }}
         />
       </motion.div>
