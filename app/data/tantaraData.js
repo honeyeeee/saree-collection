@@ -1,3 +1,15 @@
+// Store-level config — naya client = sirf yahi badlo (naam, WhatsApp number).
+export const STORE = {
+  name: "TANTARA",
+  whatsapp: "918529799375", // Kylixio business number (demo)
+  city: "Jaipur",
+  freeShipping: true,
+};
+
+export function findProduct(slug) {
+  return FEATURED_PRODUCTS.find((p) => p.id === slug);
+}
+
 export const COLLECTIONS = [
   {
     id: "banarasi",
@@ -40,6 +52,8 @@ export const FEATURED_PRODUCTS = [
     fabric: "Handloom Mulberry Silk",
     price: 12500,
     priceFormatted: "₹12,500",
+    variants: [{ name: "Blouse", options: ["Unstitched", "Stitched"] }],
+    stock: 4,
     origin: "Kanchipuram Looms",
     length: "5.5m Saree + 0.9m Unstitched Blouse",
     description:
@@ -54,6 +68,8 @@ export const FEATURED_PRODUCTS = [
     fabric: "Pure Katan Silk & Zari",
     price: 18500,
     priceFormatted: "₹18,500",
+    variants: [{ name: "Blouse", options: ["Unstitched", "Stitched"] }],
+    stock: 2,
     origin: "Varanasi Atelier",
     length: "5.5m Saree + 0.9m Brocade Blouse",
     description:
@@ -68,6 +84,8 @@ export const FEATURED_PRODUCTS = [
     fabric: "Hand-Woven Silk Organza",
     price: 9800,
     priceFormatted: "₹9,800",
+    variants: [{ name: "Blouse", options: ["Unstitched", "Stitched"] }],
+    stock: 6,
     origin: "Chanderi & Benares",
     length: "5.5m Saree + 0.9m Silk Blouse",
     description:
@@ -82,6 +100,8 @@ export const FEATURED_PRODUCTS = [
     fabric: "Heirloom Korvai Silk",
     price: 24500,
     priceFormatted: "₹24,500",
+    variants: [{ name: "Blouse", options: ["Unstitched", "Stitched"] }],
+    stock: 3,
     origin: "Master Weaver Guild",
     length: "5.5m Saree + 1.0m Tissue Blouse",
     description:

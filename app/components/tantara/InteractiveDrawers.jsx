@@ -1,124 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { X, Plus, Minus, Heart, Search } from "lucide-react";
+import { X, Plus, Minus, Search } from "lucide-react";
 import { FEATURED_PRODUCTS } from "@/app/data/tantaraData";
 import ImagePlaceholder from "./ImagePlaceholder";
 
 const EASE = [0.22, 1, 0.36, 1];
-
-export function QuickViewModal({
-  product,
-  isWishlisted,
-  onToggleWishlist,
-  onAddToBag,
-  onClose,
-}) {
-  useEffect(() => {
-    if (!product) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [product, onClose]);
-
-  return (
-    <AnimatePresence>
-      {product && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#4A3029]/45 p-4 backdrop-blur-xs"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative grid w-full max-w-[820px] grid-cols-1 overflow-hidden bg-[#EAE2D7] text-[#4A3029] md:grid-cols-2"
-          >
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close quick view"
-              className="absolute right-4 top-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center bg-[#EAE2D7]/90 text-[#4A3029] transition-colors hover:bg-[#4A3029] hover:text-[#EAE2D7]"
-            >
-              <X className="h-4 w-4 stroke-[1.5]" />
-            </button>
-
-            <div className="aspect-[3/4] w-full bg-[#E2D7CA]">
-              <ImagePlaceholder
-                src={product.image}
-                alt={product.name}
-                label={product.placeholderLabel}
-                tone={product.tone}
-                sizes="(max-width: 768px) 100vw, 410px"
-                imgClassName="object-top"
-                className="h-full w-full"
-              />
-            </div>
-
-            <div className="flex flex-col justify-between p-7 sm:p-10">
-              <div>
-                <p className="tantara-eyebrow text-[#A65E43]">
-                  {product.origin}
-                </p>
-                <h3 className="mt-3 font-display text-[32px] font-normal leading-tight text-[#4A3029]">
-                  {product.name}
-                </h3>
-                <p className="mt-1 font-sans text-[13px] text-[#806E60]">
-                  {product.fabric}
-                </p>
-                <p className="mt-4 font-sans text-[18px] font-normal text-[#4A3029]">
-                  {product.priceFormatted}
-                </p>
-
-                <p className="mt-6 font-sans text-[14px] leading-[1.8] text-[#806E60]">
-                  {product.description}
-                </p>
-
-                <div className="mt-6 border-t border-[#4A3029]/12 pt-4 font-sans text-[12px] text-[#806E60]">
-                  {product.length}
-                </div>
-              </div>
-
-              <div className="mt-8 flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onAddToBag(product);
-                    onClose();
-                  }}
-                  className="flex-1 cursor-pointer border border-[#4A3029] bg-[#4A3029] px-6 py-4 font-sans text-[11px] font-medium tracking-[1.8px] text-[#EAE2D7] uppercase transition-colors hover:bg-[#A65E43] hover:border-[#A65E43]"
-                >
-                  Add to Bag
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onToggleWishlist(product.id)}
-                  aria-label="Toggle wishlist"
-                  className="flex h-[50px] w-[50px] cursor-pointer items-center justify-center border border-[#4A3029]/25 text-[#4A3029] transition-colors hover:border-[#4A3029]"
-                >
-                  <Heart
-                    className={`h-4 w-4 stroke-[1.5] ${
-                      isWishlisted ? "fill-[#762F35] text-[#762F35]" : ""
-                    }`}
-                  />
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
 
 export function ShoppingBagDrawer({
   isOpen,
@@ -175,7 +64,7 @@ export function ShoppingBagDrawer({
                 <ul className="mt-6 space-y-6">
                   {items.map((item) => (
                     <li
-                      key={item.id}
+                      key={item.key}
                       className="flex items-start justify-between gap-4 border-b border-[#4A3029]/10 pb-5"
                     >
                       <div className="h-20 w-16 shrink-0 bg-[#E2D7CA]">
@@ -183,7 +72,7 @@ export function ShoppingBagDrawer({
                           src={item.image}
                           alt={item.name}
                           label="3:4"
-                          tone={item.tone}
+                          tone="taupe"
                           sizes="64px"
                           imgClassName="object-top"
                           className="h-full w-full"
@@ -196,10 +85,17 @@ export function ShoppingBagDrawer({
                         <p className="mt-0.5 font-sans text-[12px] text-[#806E60]">
                           {item.fabric}
                         </p>
+                        {Object.entries(item.options).length > 0 && (
+                          <p className="mt-1 font-sans text-[11px] text-[#806E60]">
+                            {Object.entries(item.options)
+                              .map(([key, value]) => `${key}: ${value}`)
+                              .join(" · ")}
+                          </p>
+                        )}
                         <div className="mt-3 flex items-center gap-3">
                           <button
                             type="button"
-                            onClick={() => onUpdateQty(item.id, -1)}
+                            onClick={() => onUpdateQty(item.key, -1)}
                             aria-label="Decrease quantity"
                             className="flex h-6 w-6 cursor-pointer items-center justify-center border border-[#4A3029]/25"
                           >
@@ -210,7 +106,7 @@ export function ShoppingBagDrawer({
                           </span>
                           <button
                             type="button"
-                            onClick={() => onUpdateQty(item.id, 1)}
+                            onClick={() => onUpdateQty(item.key, 1)}
                             aria-label="Increase quantity"
                             className="flex h-6 w-6 cursor-pointer items-center justify-center border border-[#4A3029]/25"
                           >
@@ -240,13 +136,13 @@ export function ShoppingBagDrawer({
                 <p className="mt-1.5 font-sans text-[12px] text-[#806E60]">
                   Complimentary insured shipping across India.
                 </p>
-                <button
-                  type="button"
+                <Link
+                  href="/checkout"
                   onClick={onClose}
-                  className="mt-5 w-full cursor-pointer bg-[#4A3029] py-4 font-sans text-[11px] font-medium tracking-[1.8px] text-[#EAE2D7] uppercase transition-colors hover:bg-[#A65E43]"
+                  className="mt-5 block w-full bg-[#4A3029] py-4 text-center font-sans text-[11px] font-medium tracking-[1.8px] text-[#EAE2D7] uppercase transition-colors hover:bg-[#A65E43]"
                 >
-                  Proceed to Inquiry
-                </button>
+                  Proceed to Checkout
+                </Link>
               </div>
             )}
           </motion.aside>

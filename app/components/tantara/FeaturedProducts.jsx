@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, Eye } from "lucide-react";
+import { Heart, ShoppingBag } from "lucide-react";
 import { FEATURED_PRODUCTS } from "@/app/data/tantaraData";
 import ImagePlaceholder from "./ImagePlaceholder";
 import { MotionReveal } from "./MotionReveal";
@@ -8,7 +8,7 @@ import { MotionReveal } from "./MotionReveal";
 export default function FeaturedProducts({
   wishlistIds = [],
   onToggleWishlist,
-  onQuickView,
+  onOpenProduct,
 }) {
   return (
     <section
@@ -69,15 +69,15 @@ export default function FeaturedProducts({
                     />
                   </button>
 
-                  {/* Quick View Trigger */}
+                  {/* Buy Now Trigger */}
                   <div className="absolute inset-x-0 bottom-0 p-3 opacity-100 transition-opacity duration-300 sm:p-4 lg:opacity-0 lg:group-hover:opacity-100">
                     <button
                       type="button"
-                      onClick={() => onQuickView?.(product)}
+                      onClick={() => onOpenProduct?.(product)}
                       className="flex w-full cursor-pointer items-center justify-center gap-2 border border-[#4A3029]/20 bg-[#EAE2D7]/95 py-2.5 font-sans text-[11px] font-medium tracking-[1.5px] text-[#4A3029] uppercase backdrop-blur-xs transition-colors hover:bg-[#4A3029] hover:text-[#EAE2D7]"
                     >
-                      <Eye className="h-3.5 w-3.5 stroke-[1.5]" />
-                      <span>Quick View</span>
+                      <ShoppingBag className="h-3.5 w-3.5 stroke-[1.5]" />
+                      <span>Buy Now</span>
                     </button>
                   </div>
                 </div>
