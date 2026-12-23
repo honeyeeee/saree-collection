@@ -103,6 +103,14 @@ export default function FooterSection() {
         <div className="flex flex-col justify-between gap-4 border-t border-[#EAE2D7]/12 pt-8 font-sans text-[11px] tracking-[1.2px] text-[#EAE2D7]/55 uppercase sm:flex-row sm:items-center">
           <p>&copy; 2026 TANTARA. All rights reserved.</p>
           <p>Handcrafted in India</p>
+          <a
+            href="https://www.kylixio.com/store-software"
+            target="_blank"
+            rel="noopener"
+            className="tantara-link-line transition-colors hover:text-[#EAE2D7]"
+          >
+            Powered by Kylixio ↗
+          </a>
         </div>
       </div>
     </footer>
